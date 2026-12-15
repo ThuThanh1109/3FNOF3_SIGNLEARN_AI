@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.Signlearnai" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#2B459A</item>
+        <item name="colorSecondary">#00756C</item>
+        <item name="android:statusBarColor">#F4F7FC</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+    <style name="Theme.Signlearnai" parent="Base.Theme.Signlearnai" />
+</resources>
