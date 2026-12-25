@@ -1,96 +1,130 @@
-# SignLearn AI V9 — Hướng dẫn cài đặt và sử dụng
+<h1 align="center">SignLearn AI</h1>
+<p align="center"><em>Hiểu cử chỉ. Kết nối yêu thương.</em></p>
+<p align="center"><strong>Android 7.0+</strong> · Kotlin · Android Views &amp; XML · CameraX · MediaPipe · Firebase</p>
 
-Ứng dụng Android học ngôn ngữ ký hiệu, luyện tập qua camera và hỗ trợ giao tiếp. Bản V9 dựa trên source V8 người dùng cung cấp, chỉ thay đổi luồng xác thực và dọn dự án, không thay thế mô hình nhận diện hay nội dung bài học.
+SignLearn AI là ứng dụng Android giúp người dùng học ngôn ngữ ký hiệu Việt Nam và hỗ trợ người khiếm thính trong giao tiếp hằng ngày. Người học có thể xem từng bước của một ký hiệu, thực hành trước camera và xem lại kết quả. Khi trò chuyện, hai người có thể dùng phụ đề để đọc lời nói và dùng giọng đọc để phát câu trả lời đã nhập.
 
-## 1. Yêu cầu môi trường
+[Trải nghiệm thử](#trải-nghiệm-thử) · [Cài đặt](#cài-đặt) · [Mã nguồn](#mã-nguồn) · [Thành viên](#thành-viên)
 
-- Android Studio hỗ trợ Android Gradle Plugin (AGP) 9.3.3; Gradle wrapper 9.5.0 đã đi kèm.
-- Gradle JDK tương thích với cấu hình gốc (nên chọn JDK 17 hoặc JBR tương thích đi kèm Android Studio).
-- Android SDK Platform 37 (`compileSdk` / `targetSdk` 37), Android SDK Platform-Tools. Điện thoại Android 7.0 (API 24) trở lên.
-- Internet cho lần đồng bộ Gradle đầu tiên và xác thực Firebase. Camera, micro, dịch vụ giọng nói tiếng Việt tùy chức năng.
-- Giữ nguyên cấu hình SDK/AGP của bản V8 đã nhận; nếu máy thiếu SDK, cài trong Tools > SDK Manager thay vì tự đổi phiên bản ngẫu nhiên.
+## Một bài học trong SignLearn AI
 
-## 2. Cài đặt dự án trên Android Studio
+Bài **Xin chào** thuộc chủ đề **Giao tiếp cơ bản**. Hai hình dưới đây minh họa vị trí bắt đầu và hướng di chuyển của bàn tay.
 
-1. Giải nén ZIP vào một thư mục mới; không ghi đè bản cũ đang dùng.
-2. Android Studio > File > Open > chọn thư mục `signlearnai` chứa `settings.gradle.kts`.
-3. Chờ Gradle Sync. Nếu cần, chọn File > Sync Project with Gradle Files. Android Studio sẽ tạo lại `.gradle`, `.idea`, `build` và `local.properties` phù hợp máy hiện tại.
-4. Nếu thiếu SDK, mở Tools > SDK Manager để cài SDK 37. Kiểm tra Settings > Build, Execution, Deployment > Build Tools > Gradle > Gradle JDK nếu Sync báo lỗi JDK.
-5. Trên điện thoại thật, bật Tùy chọn nhà phát triển và Gỡ lỗi USB; kết nối bằng cáp dữ liệu, mở khóa và chấp nhận thông báo RSA. Chọn đúng điện thoại trên thanh công cụ rồi nhấn Run (Shift+F10).
+| 1. Đặt tay ngang trán | 2. Đưa tay ra ngoài |
+| :---: | :---: |
+| ![Bàn tay khép, cạnh ngón trỏ ở gần thái dương](app/src/main/res/drawable-nodpi/pose_greet_hello_1.webp) | ![Bàn tay di chuyển từ thái dương ra phía trước](app/src/main/res/drawable-nodpi/pose_greet_hello_2.webp) |
 
-## 3. Firebase và đăng nhập bắt buộc
+Ứng dụng có **44 bài học** thuộc **8 chủ đề** gồm Bảng chữ cái, Số đếm, Giao tiếp cơ bản, Gia đình, Cảm xúc, Công việc, Đời sống và Luyện câu.
 
-`app/google-services.json` được giữ nguyên từ bản V8; applicationId là `com.ute.signlearnai`. Không tạo dự án Firebase mới nếu muốn tiếp tục dùng tài khoản và dữ liệu cũ.
+## Chức năng theo vai trò
 
-1. Mở https://console.firebase.google.com/, chọn dự án có `project_id` khớp với `app/google-services.json`.
-2. Authentication > Sign-in method: bật Email/Password. Không cần bật Anonymous.
-3. Firestore Database: kiểm tra cơ sở dữ liệu đang hoạt động. Tệp `firestore.rules` đi kèm là quy tắc đề xuất cho các collection của app, đã sửa để không cho phiên ẩn danh hoặc khách đọc kho ký hiệu công khai. Nếu dự án Firebase có ứng dụng khác, rà soát và ghép quy tắc trước khi Publish trong Firestore > Rules; không ghi đè mù quáng. Không mở quyền đọc/ghi toàn bộ. Thay đổi tệp trong source không tự cập nhật quy tắc trên máy chủ.
-4. Mở app > giới thiệu > chọn Người học hoặc Người khiếm thính > đăng nhập hoặc đăng ký. Đăng ký tạo tài khoản Authentication và hồ sơ `users/{uid}`. Quên mật khẩu: dùng liên kết Quên mật khẩu trên màn hình đăng nhập.
-5. Phiên đăng nhập hợp lệ được ghi nhớ; không yêu cầu nhập lại mật khẩu mỗi lần mở. Sau khi đăng nhập, các tài nguyên đóng gói và luyện camera có thể dùng ngoại tuyến khi phiên còn lưu; lúc khởi động app vẫn kiểm tra hồ sơ Firebase, có thể cần kết nối. Firebase, đăng ký và đặt lại mật khẩu cần mạng.
-6. Khi đăng xuất, app xóa ngăn xếp màn chức năng và trở về màn chọn vai trò/đăng nhập. Không còn chế độ dùng thử, không có đường lưu tiến độ mới cho khách. Điểm, từ điển và các thiết lập của tài khoản thật vẫn dùng khóa UID cũ; không tự xóa dữ liệu đã lưu trên điện thoại.
+| Vai trò | Chức năng |
+| --- | --- |
+| **Người học** | Xem hướng dẫn, luyện ký hiệu bằng camera, làm bài kiểm tra, lưu bài yêu thích và theo dõi tiến độ. |
+| **Người khiếm thính** | Xem phụ đề từ lời nói, đọc văn bản thành tiếng, hiển thị chữ lớn, dùng câu nói nhanh, tra cứu ký hiệu và lưu từ điển cá nhân. |
+| **Quản trị viên** | Xem tổng quan, quản lý người dùng và nội dung, duyệt đề xuất từ vựng và xem báo cáo. |
 
-### Đăng nhập quản trị viên
+### Camera chấm điểm như thế nào?
 
-- Chọn đúng dự án Firebase, Authentication > Users để tìm email và UID tài khoản Admin cũ. Không tạo lại nếu đã có tài khoản.
-- Firestore Database > Data > `users` > document có ID bằng UID. Kiểm tra trường `userRole` kiểu **string** có giá trị **ADMIN** (viết hoa); giữ nguyên các trường khác. Nếu chưa có hồ sơ, dùng Firebase Console tạo document đúng UID, gồm `uid`, `email`, `fullName`, `experienceRole` (`LEARNER` hoặc `DEAF`) và `userRole` (`ADMIN`). Chỉ quản trị viên Firebase có thẩm quyền mới thực hiện thao tác này.
-- Trên app chọn Đăng nhập dành cho quản trị viên. Chọn vai trò không tự cấp quyền Admin. Tài khoản thường phải bị từ chối ở luồng Admin.
-- Quên mật khẩu: dùng chức năng đặt lại mật khẩu; Firebase không cung cấp mật khẩu cũ.
+CameraX cung cấp hình ảnh cho MediaPipe để xác định các điểm trên bàn tay. Khi người học chọn một bài, ứng dụng đối chiếu dáng tay, vị trí và chuyển động với các mốc của bài đó. Hình ảnh được phân tích trên thiết bị.
 
-## 4. Tính năng giữ nguyên từ V8
+- **Luyện theo bài** có hỗ trợ chấm điểm ở 42 trong số 44 bài. Điểm số giúp người học tham khảo và điều chỉnh động tác.
+- **Nhận diện tự do** hỗ trợ bốn chữ cái A, B, C và D. Ứng dụng chưa dịch liên tục một cuộc hội thoại bằng ngôn ngữ ký hiệu.
 
-- 44 bài, 8 chủ đề: Bảng chữ cái (12), Số đếm (5), Gia đình (5), Giao tiếp (5), Cảm xúc (5), Công việc/Học tập (5), Đời sống (5), Luyện câu (2). 42 bài có đường dẫn luyện camera; 2 bài câu chỉ xem nội dung.
-- 73 sơ đồ mốc động tác, ảnh chủ đề, 4 video A–D gốc, mô hình MediaPipe `hand_landmarker.task`.
-- Luyện theo bài, kiểm tra nhanh, tiến độ, yêu thích; công cụ phụ đề, đọc văn bản, chữ lớn, SOS, từ điển cá nhân, đề xuất cộng đồng; quản lý người dùng và nội dung của Admin.
-- Luyện camera: Khám phá > chọn chủ đề > chọn bài > Luyện ký hiệu này > cấp quyền Camera > Bắt đầu nhận diện > làm theo mốc > Chốt kết quả. Với từ vựng, giữ mặt, thân trên và tay trong khung hình đủ sáng.
-- Điểm A–D là điểm so khớp hình học; bài mới chấm theo mốc hình dạng/vị trí/chuyển động. Đây là bộ quy tắc thử nghiệm, KHÔNG phải mô hình VSL đã huấn luyện, chưa kiểm định đầy đủ; có thể nhận sai hoặc bỏ sót, chưa đánh giá toàn bộ nét mặt/thân thể/biến thể vùng miền. Sơ đồ không thay thế người hướng dẫn. Nguồn tham khảo, biến thể của các mục từ mới nằm trong `V8Catalog.kt` và hiển thị ở bài học. Dịch tự do vẫn chỉ thử nhận A–D; không dịch toàn bộ câu VSL.
-- Camera nhận diện xử lý trên máy, không tự ghi video. Chỉ video từ điển được người dùng chủ động quay mới được lưu; micro/vị trí dùng khi cần và có quyền. Điểm cục bộ lưu riêng theo UID; không phải toàn bộ dữ liệu đều được đồng bộ Firebase.
+## Cài đặt
 
-## 5. Xuất AAB để nộp
+### Môi trường
 
-1. Chạy thử trên điện thoại thật. Nếu cần APK cài thử: `gradlew.bat assembleDebug` từ Terminal Windows (PowerShell: `.\gradlew.bat assembleDebug`). APK thường ở `app/build/outputs/apk/debug/app-debug.apk`.
-2. Android Studio > Build > Generate Signed Bundle / APK > Android App Bundle > Next.
-3. Chọn module app, dùng keystore hiện có nếu cần cập nhật bản đã ký trước đó, hoặc Create new để tạo khóa. Giữ riêng keystore và mật khẩu, không đưa chúng vào ZIP/source nộp thầy.
-4. Chọn release > Create/Finish. Xem thông báo build để biết đường dẫn AAB, thường là `app/release/app-release.aab` hoặc `app/build/outputs/bundle/release/app-release.aab`.
-5. Nộp file `.aab` theo yêu cầu giảng viên. AAB không cài trực tiếp như APK.
+| Thành phần | Yêu cầu |
+| --- | --- |
+| Android Studio | Tương thích với Android Gradle Plugin 9.3.3. Dùng Gradle Wrapper 9.5.0 có sẵn trong dự án. |
+| Android SDK | Cài Android SDK Platform 37 trong **Tools → SDK Manager**. |
+| Thiết bị | Android 7.0 (API 24) trở lên. Nên dùng điện thoại có camera và micro để thử các tính năng giao tiếp. |
+| Kết nối mạng | Cần cho lần tải thư viện đầu tiên, đăng nhập và truy cập dữ liệu Firebase. |
 
-## 6. Xử lý lỗi thường gặp
+### 1. Tải mã nguồn
 
-- `Couldn't terminate previous instance of app`: buộc dừng SignLearn AI trên điện thoại, rút/cắm cáp, mở khóa, kiểm tra ADB. Terminal Windows PowerShell (đường dẫn SDK mặc định):
-  ```powershell
-  $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
-  & $adb kill-server
-  & $adb start-server
-  & $adb devices
-  ```
-  Nếu `unauthorized`, xác nhận gỡ lỗi USB; `offline`, thử kết nối lại; nếu không thấy thiết bị, kiểm tra cáp và USB debugging. Chỉ gỡ app cũ khi cần vì sẽ mất dữ liệu học cục bộ.
-- `INSTALL_FAILED_UPDATE_INCOMPATIBLE`: APK cũ và mới có chữ ký khác; dùng cùng khóa ký hoặc sao lưu dữ liệu cần giữ trước khi gỡ app cũ.
-- Admin không vào được: kiểm tra đúng Firebase, email/UID, trường `userRole` và Firestore Rules. `PERMISSION_DENIED`: rà soát rules, không chuyển sang chế độ mở toàn bộ.
-- Không đọc được tiếng Việt trên Samsung: kiểm tra Cài đặt > Quản lý chung > Văn bản thành giọng nói (tên mục tùy máy), chọn bộ máy có tiếng Việt, tải dữ liệu giọng Việt nếu cần; tăng âm lượng Media. Nếu không có dịch vụ giọng nói, cài/đổi sang dịch vụ hỗ trợ tiếng Việt.
-
-## 7. Cấu trúc source đã dọn
-
-```text
-signlearnai/
-  app/
-    src/main/             # Kotlin, AndroidManifest, ảnh, video, model
-    src/test/             # Kiểm thử lõi nhận diện V8 (không đóng vào APK)
-    build.gradle.kts
-    google-services.json  # Cấu hình Firebase gốc
-  gradle/                 # Wrapper và danh mục phiên bản thư viện
-  gradlew, gradlew.bat
-  build.gradle.kts, settings.gradle.kts, gradle.properties
-  firestore.rules         # Quy tắc máy chủ cần rà soát trước khi publish
-  README.md
+```bash
+git clone https://github.com/ThuThanh1109/3FNOF3_SIGNLEARN_AI.git
+cd 3FNOF3_SIGNLEARN_AI
 ```
 
-Đã bỏ cache Gradle, cấu hình IDE và SDK riêng của máy, APK/build trung gian, 9 file Kotlin màn hình/luồng cũ không còn được gọi, 9 layout cũ, drawable XML không còn tham chiếu, các tài liệu trùng, log build, script tạo ảnh đã hoàn thành và test mẫu. Giữ file kiểm thử lõi có ý nghĩa để bảo trì. Tất cả video, ảnh bài học, model và cấu hình Firebase gốc vẫn giữ.
+Nếu tải bằng **Code → Download ZIP**, hãy giải nén rồi mở thư mục chứa `settings.gradle.kts`.
 
-## 8. Kiểm thử trước khi nộp
+### 2. Kết nối Firebase
 
-- Cài mới/đăng xuất: không có nút dùng thử; không vào được trang học, camera, phụ đề, giọng đọc hoặc Admin khi không đăng nhập. Bấm Back sau đăng xuất không trở lại app cũ.
-- Đăng ký người học, đăng nhập lại, quên mật khẩu; thử tài khoản sai mật khẩu; đổi vai trò Người học/Người khiếm thính. Mở lại app kiểm tra phiên đã đăng nhập.
-- Luyện chữ A–D, Bố, Mẹ, một bài hai tay; kiểm tra lưu điểm. Thử chuyển tài khoản để bảo đảm tiến độ không lẫn.
-- Kiểm tra Admin đúng quyền và tài khoản thường bị từ chối, thử Firebase Rules sau khi publish.
-- Kiểm tra phụ đề, TTS, từ điển và các tính năng khác trên điện thoại thật.
+Ứng dụng dùng **Firebase Authentication** để đăng nhập và **Cloud Firestore** để lưu hồ sơ, phân quyền và đồng bộ dữ liệu.
 
-**Trạng thái bàn giao:** mã nguồn V9, không phải APK/AAB đã build. Kiểm tra tĩnh và kiểm thử lõi Kotlin không thay thế Gradle build hoặc kiểm thử điện thoại. Môi trường chỉnh sửa không có Android SDK, chưa xác nhận build Android/Firebase hoặc luồng xác thực thực tế. Không có thay đổi trực tiếp trên Firebase Console của bạn.
+- **Thành viên nhóm** dùng tệp cấu hình do người quản lý dự án Firebase cung cấp. Đặt tệp tại `app/google-services.json`.
+- **Người muốn chạy thử độc lập** có thể thiết lập môi trường riêng theo các bước dưới đây.
+
+<details>
+<summary>Thiết lập một dự án Firebase riêng</summary>
+
+1. Mở [Firebase Console](https://console.firebase.google.com/), tạo dự án và đăng ký ứng dụng Android với tên gói `com.ute.signlearnai`.
+2. Tải `google-services.json` của ứng dụng vừa đăng ký và đặt trong thư mục `app/`, cùng cấp với `build.gradle.kts` của mô-đun.
+3. Trong **Authentication**, bật phương thức đăng nhập **Email/Password**.
+4. Tạo cơ sở dữ liệu **Cloud Firestore**. Đọc và áp dụng [quy tắc truy cập của dự án](firestore.rules) cho cơ sở dữ liệu mới.
+5. Đăng ký tài khoản trong ứng dụng. Dự án Firebase mới có dữ liệu riêng, nên tài khoản của nhóm không dùng được ở môi trường này.
+
+</details>
+
+### 3. Chạy ứng dụng
+
+1. Trong Android Studio, chọn **File → Open** và mở thư mục chứa `settings.gradle.kts`.
+2. Chờ Gradle đồng bộ. Kết nối điện thoại đã bật gỡ lỗi USB hoặc khởi động máy ảo trong **Device Manager**.
+3. Chọn cấu hình **app**, chọn thiết bị và nhấn **Run ▶**.
+4. Chọn vai trò, nhấn **Tiếp tục** rồi đăng ký hoặc đăng nhập bằng email. Cấp quyền camera hoặc micro khi dùng tính năng tương ứng.
+
+## Trải nghiệm thử
+
+| Mục tiêu | Thao tác | Kết quả có thể quan sát |
+| --- | --- | --- |
+| Học một ký hiệu | Chọn **Người học → Chủ đề → Giao tiếp cơ bản → Xin chào**. | Xem các mốc của động tác và hướng dẫn thực hiện. |
+| Luyện bằng camera | Mở một bài có chấm điểm, chọn luyện tập và đặt bàn tay vào khung hình. | Quan sát các điểm trên bàn tay và phản hồi khi thực hiện động tác. |
+| Giao tiếp hai chiều | Ở vai trò **Người khiếm thính**, mở phụ đề và nói một câu. Sau đó nhập câu trả lời trong công cụ đọc chữ. | Lời nói hiện thành văn bản. Thiết bị đọc câu trả lời thành tiếng khi có dịch vụ giọng đọc phù hợp. |
+
+Để xem trang quản trị, chọn **Đăng nhập dành cho quản trị viên** trên màn hình chọn vai trò. Tài khoản cần được cấp quyền quản trị trong dự án Firebase đang sử dụng.
+
+## Mã nguồn
+
+Giao diện được xây dựng bằng Android Views và XML. Mã Kotlin xử lý sự kiện, điều hướng, dữ liệu và nhận diện bàn tay.
+
+| Thành phần | Giao diện XML | Xử lý Kotlin |
+| --- | --- | --- |
+| Người học | `nghoc_*.xml` | [nguoihoc](app/src/main/java/com/ute/signlearnai/nguoihoc) |
+| Hỗ trợ giao tiếp | `khiemthinh_*.xml` | [khiemthinh](app/src/main/java/com/ute/signlearnai/khiemthinh) |
+| Quản trị | `admin_*.xml` | [admin](app/src/main/java/com/ute/signlearnai/admin) |
+| Màn hình dùng chung | `chung_*.xml` | [chung](app/src/main/java/com/ute/signlearnai/chung) và các lớp màn hình trong [gói chính](app/src/main/java/com/ute/signlearnai) |
+
+Ví dụ, để chỉnh trang chủ của người học, mở [nghoc_trangchu.xml](app/src/main/res/layout/nghoc_trangchu.xml) để sửa bố cục và [NguoiHocTrangChu.kt](app/src/main/java/com/ute/signlearnai/nguoihoc/NguoiHocTrangChu.kt) để xem cách các nút hoạt động.
+
+### Kiểm thử và tạo APK
+
+Chạy từ thư mục gốc của dự án trong PowerShell trên Windows.
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
+```
+
+Trên macOS hoặc Linux, dùng lệnh sau.
+
+```bash
+bash gradlew :app:testDebugUnitTest :app:assembleDebug
+```
+
+[Bộ kiểm thử](app/src/test/java/com/ute/signlearnai) kiểm tra danh mục bài học, ngưỡng điểm, vị trí tay và thứ tự động tác bằng dữ liệu mô phỏng. Sau khi build thành công, APK nằm tại `app/build/outputs/apk/debug/app-debug.apk`. Cần thử thêm camera, micro và đăng nhập trên thiết bị để đánh giá trải nghiệm thực tế.
+
+## Thành viên
+
+| Thành viên | Phần phụ trách |
+| --- | --- |
+| Thu Thanh | Bài học, giao diện người học, nhận diện bàn tay, chấm điểm và theo dõi tiến độ. |
+| Thu Hiền | Công cụ giao tiếp, phụ đề, đọc văn bản, chữ lớn, câu nói nhanh, SOS và từ điển cá nhân. |
+| Thái Uyên | Xác thực tài khoản, tích hợp Firebase, phân quyền và các màn hình quản trị. |
+
+## Hướng phát triển
+
+- Mở rộng số ký hiệu có thể nhận diện tự do và bổ sung bài luyện theo câu.
+- Đánh giá độ chính xác của phản hồi trong các điều kiện ánh sáng, góc quay và khoảng cách khác nhau.
+- Thu thập góp ý từ người khiếm thính và người dạy ngôn ngữ ký hiệu để cải thiện hướng dẫn từng động tác.
