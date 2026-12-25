@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dùng chung • Chọn vai trò trước khi đăng nhập
+     Mã xử lý trong ManHinhChonVaiTro.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/intro_bg"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="22dp"
+        android:paddingTop="9dp"
+        android:paddingRight="22dp"
+        android:paddingBottom="7dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <com.ute.signlearnai.SignTextView
+            android:id="@+id/back"
+            android:layout_width="37dp"
+            android:layout_height="45dp"
+            android:gravity="center"
+            android:text="‹"
+            android:textSize="32sp"
+            android:textColor="@color/intro_navy"
+            android:textStyle="bold"
+            android:includeFontPadding="true"
+            android:contentDescription="Quay lại màn hình giới thiệu" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SignLearn"
+            android:textSize="18.5sp"
+            android:textColor="@color/intro_navy"
+            android:textStyle="bold"
+            android:includeFontPadding="true" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="\u0020AI"
+            android:textSize="18.5sp"
+            android:textColor="@color/intro_teal"
+            android:textStyle="bold"
+            android:includeFontPadding="true" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="false"
+        android:clipToPadding="false"
+        android:overScrollMode="ifContentScrolls">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="24dp"
+            android:paddingTop="18dp"
+            android:paddingRight="24dp"
+            android:paddingBottom="18dp"
+            android:orientation="vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="23dp"
+                android:background="@drawable/bg_role_mint_23"
+                android:gravity="center"
+                android:text="DÀNH RIÊNG CHO BẠN"
+                android:textSize="11sp"
+                android:textColor="@color/intro_teal"
+                android:textStyle="bold"
+                android:includeFontPadding="true"
+                android:minHeight="33dp" />
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="Bạn muốn sử dụng\nứng dụng với vai trò nào?"
+                android:textSize="24sp"
+                android:textColor="@color/intro_ink"
+                android:textStyle="bold"
+                android:includeFontPadding="true"
+                android:lineSpacingExtra="3dp"
+                android:maxLines="4"
+                android:breakStrategy="high_quality" />
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="23dp"
+                android:text="Chọn trải nghiệm phù hợp với nhu cầu của bạn. Bạn có thể chuyển đổi vai trò trong Tài khoản."
+                android:textSize="13.5sp"
+                android:textColor="@color/intro_muted"
+                android:includeFontPadding="true"
+                android:lineSpacingExtra="3dp" />
+
+            <LinearLayout
+                android:id="@+id/learner_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="13dp"
+                android:background="@drawable/bg_learner"
+                android:paddingLeft="15dp"
+                android:paddingTop="17dp"
+                android:paddingRight="13dp"
+                android:paddingBottom="17dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:minHeight="114dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Tôi muốn học ngôn ngữ ký hiệu. Học bảng chữ cái, từ vựng và luyện tập với camera AI.">
+
+                <FrameLayout
+                    android:layout_width="55dp"
+                    android:layout_height="55dp"
+                    android:layout_marginEnd="13dp"
+                    android:background="@drawable/bg_role_blue_15">
+
+                    <android.widget.ImageView
+                        android:layout_width="29dp"
+                        android:layout_height="29dp"
+                        android:src="@drawable/bieu_tuong_hoc_tap"
+                        android:tint="@color/intro_navy"
+                        android:layout_gravity="center"
+                        android:scaleType="fitCenter" />
+
+                    <com.ute.signlearnai.SignTextView
+                        android:id="@+id/learner_check"
+                        android:layout_width="21dp"
+                        android:layout_height="21dp"
+                        android:background="@drawable/bg_role_mint_99"
+                        android:gravity="center"
+                        android:text="✓"
+                        android:textSize="12sp"
+                        android:textColor="@color/intro_teal"
+                        android:textStyle="bold"
+                        android:includeFontPadding="true"
+                        android:layout_gravity="bottom|end"
+                        android:visibility="visible" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.ute.signlearnai.SignTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="5dp"
+                        android:text="Tôi muốn học ngôn ngữ ký hiệu"
+                        android:textSize="15.5sp"
+                        android:textColor="@color/intro_navy"
+                        android:textStyle="bold"
+                        android:includeFontPadding="true"
+                        android:lineSpacingExtra="2dp" />
+
+                    <com.ute.signlearnai.SignTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Học bảng chữ cái, từ vựng và luyện tập với camera AI."
+                        android:textSize="12.5sp"
+                        android:textColor="@color/intro_muted"
+                        android:includeFontPadding="true"
+                        android:lineSpacingExtra="2dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/deaf_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="21dp"
+                android:background="@drawable/bg_deaf"
+                android:paddingLeft="15dp"
+                android:paddingTop="17dp"
+                android:paddingRight="13dp"
+                android:paddingBottom="17dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:minHeight="114dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Tôi là người khiếm thính / cần hỗ trợ giao tiếp. Phụ đề, giọng đọc, camera ký hiệu và SOS khẩn cấp.">
+
+                <FrameLayout
+                    android:layout_width="55dp"
+                    android:layout_height="55dp"
+                    android:layout_marginEnd="13dp"
+                    android:background="@drawable/bg_role_blue_15">
+
+                    <android.widget.ImageView
+                        android:layout_width="29dp"
+                        android:layout_height="29dp"
+                        android:src="@drawable/bieu_tuong_ban_tay"
+                        android:tint="@color/intro_navy"
+                        android:layout_gravity="center"
+                        android:scaleType="fitCenter" />
+
+                    <com.ute.signlearnai.SignTextView
+                        android:id="@+id/deaf_check"
+                        android:layout_width="21dp"
+                        android:layout_height="21dp"
+                        android:background="@drawable/bg_role_mint_99"
+                        android:gravity="center"
+                        android:text="✓"
+                        android:textSize="12sp"
+                        android:textColor="@color/intro_teal"
+                        android:textStyle="bold"
+                        android:includeFontPadding="true"
+                        android:layout_gravity="bottom|end"
+                        android:visibility="invisible" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.ute.signlearnai.SignTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="5dp"
+                        android:text="Tôi là người khiếm thính / cần hỗ trợ giao tiếp"
+                        android:textSize="15.5sp"
+                        android:textColor="@color/intro_navy"
+                        android:textStyle="bold"
+                        android:includeFontPadding="true"
+                        android:lineSpacingExtra="2dp" />
+
+                    <com.ute.signlearnai.SignTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Phụ đề, giọng đọc, camera ký hiệu và SOS khẩn cấp."
+                        android:textSize="12.5sp"
+                        android:textColor="@color/intro_muted"
+                        android:includeFontPadding="true"
+                        android:lineSpacingExtra="2dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bạn có thể đổi vai trò khi đã đăng nhập. Tiến độ học và từ điển cá nhân vẫn được giữ lại."
+                android:textSize="12sp"
+                android:textColor="@color/intro_muted"
+                android:includeFontPadding="true"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/intro_bg"
+        android:paddingLeft="24dp"
+        android:paddingTop="10dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="13dp"
+        android:orientation="vertical">
+
+        <com.ute.signlearnai.SignTextView
+            android:id="@+id/next_role"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_intro_navy_14"
+            android:gravity="center"
+            android:text="Tiếp tục\u0020\u0020\u0020→"
+            android:textSize="15sp"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:includeFontPadding="true"
+            android:minHeight="53dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <com.ute.signlearnai.SignTextView
+            android:id="@+id/admin_login"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Đăng nhập dành cho quản trị viên\u0020\u0020\u0020›"
+            android:textSize="12.5sp"
+            android:textColor="@color/intro_navy"
+            android:textStyle="bold"
+            android:includeFontPadding="true"
+            android:minHeight="42dp" />
+    </LinearLayout>
+</LinearLayout>
