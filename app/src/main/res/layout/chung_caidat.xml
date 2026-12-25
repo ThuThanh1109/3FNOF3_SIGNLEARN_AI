@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dùng chung • Cài đặt âm thanh, rung và độ nhạy camera
+     Mã xử lý trong chung/ChungCaiDat.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="14dp"
+        android:orientation="vertical">
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cài đặt"
+            android:textSize="23sp"
+            android:textColor="@color/ink"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Các thay đổi được lưu tự động trên thiết bị"
+            android:textSize="13sp"
+            android:textColor="@color/muted"
+            style="@style/SignText" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="19dp"
+        android:layout_marginBottom="12dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="ÂM THANH &amp; PHẢN HỒI"
+                android:textSize="18sp"
+                android:textColor="@color/ink"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="9dp"
+        android:background="@drawable/bg_white_17_border"
+        android:padding="15dp"
+        android:orientation="vertical"
+        android:elevation="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <com.ute.signlearnai.SignTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Âm thanh ứng dụng"
+                    android:textSize="15sp"
+                    android:textColor="@color/ink"
+                    style="@style/SignText"
+                    android:fontFamily="sans-serif-medium" />
+
+                <com.ute.signlearnai.SignTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="Đọc chữ bằng giọng tiếng Việt"
+                    android:textSize="12sp"
+                    android:textColor="@color/muted"
+                    style="@style/SignText" />
+            </LinearLayout>
+
+            <android.widget.Switch
+                android:id="@+id/sound"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:saveEnabled="false" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="9dp"
+        android:background="@drawable/bg_white_17_border"
+        android:padding="15dp"
+        android:orientation="vertical"
+        android:elevation="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <com.ute.signlearnai.SignTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Rung phản hồi"
+                    android:textSize="15sp"
+                    android:textColor="@color/ink"
+                    style="@style/SignText"
+                    android:fontFamily="sans-serif-medium" />
+
+                <com.ute.signlearnai.SignTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="Rung nhẹ khi tương tác"
+                    android:textSize="12sp"
+                    android:textColor="@color/muted"
+                    style="@style/SignText" />
+            </LinearLayout>
+
+            <android.widget.Switch
+                android:id="@+id/vibration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:saveEnabled="false" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="19dp"
+        android:layout_marginBottom="12dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="CAMERA AI"
+                android:textSize="18sp"
+                android:textColor="@color/ink"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_white_17_border"
+        android:padding="15dp"
+        android:orientation="vertical"
+        android:elevation="1dp">
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ngưỡng nhận dạng thử A–D"
+            android:textSize="15sp"
+            android:textColor="@color/ink"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:id="@+id/threshold"
+            tools:text="Mức hiện tại: 80 / 100"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:textSize="12sp"
+            android:textColor="@color/muted"
+            style="@style/SignText" />
+
+        <android.widget.SeekBar
+            android:id="@+id/slider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:max="30"
+            android:saveEnabled="false" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:text="Chỉ thay ngưỡng điểm so khớp; không phải điều chỉnh mô hình AI huấn luyện."
+            android:textSize="12sp"
+            android:textColor="@color/muted"
+            style="@style/SignText" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="19dp"
+        android:layout_marginBottom="12dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="THÔNG TIN"
+                android:textSize="18sp"
+                android:textColor="@color/ink"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/faq"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_white_17_border_press"
+        android:padding="15dp"
+        android:orientation="vertical"
+        android:elevation="1dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="13dp"
+                android:background="@drawable/bg_pale_13"
+                android:gravity="center"
+                android:text="?"
+                android:textSize="24sp"
+                android:textColor="@color/navy"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <com.ute.signlearnai.SignTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Trợ giúp &amp; FAQ"
+                    android:textSize="15.5sp"
+                    android:textColor="@color/ink"
+                    style="@style/SignText"
+                    android:fontFamily="sans-serif-medium" />
+
+                <com.ute.signlearnai.SignTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Hướng dẫn nhận diện, sử dụng offline, dữ liệu camera"
+                    android:textSize="12sp"
+                    android:textColor="@color/muted"
+                    style="@style/SignText" />
+            </LinearLayout>
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="›"
+                android:textSize="24sp"
+                android:textColor="@color/muted"
+                style="@style/SignText" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/offline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_pale_17_border_press"
+        android:padding="15dp"
+        android:orientation="vertical"
+        android:clickable="true"
+        android:focusable="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="13dp"
+                android:background="@drawable/bg_white_13"
+                android:gravity="center"
+                android:text="⌁"
+                android:textSize="24sp"
+                android:textColor="@color/navy"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <com.ute.signlearnai.SignTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Trạng thái ngoại tuyến"
+                    android:textSize="15.5sp"
+                    android:textColor="@color/ink"
+                    style="@style/SignText"
+                    android:fontFamily="sans-serif-medium" />
+
+                <com.ute.signlearnai.SignTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Xem thông báo khi không có Internet"
+                    android:textSize="12sp"
+                    android:textColor="@color/muted"
+                    style="@style/SignText" />
+            </LinearLayout>
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="›"
+                android:textSize="24sp"
+                android:textColor="@color/muted"
+                style="@style/SignText" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

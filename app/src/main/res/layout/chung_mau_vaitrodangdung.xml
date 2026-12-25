@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dùng chung • Thẻ vai trò đang sử dụng
+     Mã xử lý trong chung/ChungDoiVaiTro.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="13dp"
+    android:background="@drawable/bg_mint_19_teal"
+    android:padding="18dp"
+    android:orientation="vertical">
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/role_title"
+        tools:text="♧  Học ký hiệu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textColor="@color/navy"
+        style="@style/SignText"
+        android:fontFamily="sans-serif-medium" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/role_desc"
+        tools:text="Học từ vựng, luyện tập với AI và theo dõi tiến độ mỗi ngày."
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textSize="13sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_white_28"
+        android:paddingLeft="11dp"
+        android:paddingTop="7dp"
+        android:paddingRight="11dp"
+        android:paddingBottom="7dp"
+        android:gravity="center"
+        android:text="ĐANG SỬ DỤNG"
+        android:textSize="11sp"
+        android:textColor="@color/teal"
+        style="@style/SignText"
+        android:fontFamily="sans-serif-medium" />
+</LinearLayout>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quản trị viên • Hộp thoại thêm từ vựng bằng đường dẫn video
+     Mã xử lý trong admin/AdminThemTuVung.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp"
+    android:orientation="vertical">
+
+    <com.ute.signlearnai.SignEditText
+        android:id="@+id/word"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Tên từ / cụm từ"
+        style="@style/SignInput"
+        android:inputType="text"
+        android:singleLine="true"
+        android:saveEnabled="false" />
+
+    <com.ute.signlearnai.SignEditText
+        android:id="@+id/description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:hint="Hướng dẫn ký hiệu"
+        style="@style/SignInput"
+        android:inputType="textMultiLine"
+        android:minLines="3"
+        android:gravity="top"
+        android:saveEnabled="false" />
+
+    <com.ute.signlearnai.SignEditText
+        android:id="@+id/link"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:hint="Đường dẫn video HTTPS (có thể trống)"
+        style="@style/SignInput"
+        android:inputType="text"
+        android:singleLine="true"
+        android:saveEnabled="false" />
+</LinearLayout>

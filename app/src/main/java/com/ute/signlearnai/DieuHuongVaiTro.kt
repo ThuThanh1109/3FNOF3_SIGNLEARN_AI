@@ -22,14 +22,14 @@ object DieuHuongVaiTro {
                     error?.invoke();return@addOnSuccessListener
                 }
                 if(admin){
-                    ManHinhFigma.open(activity,"QTR_TONG_QUAN");activity.finish()
+                    ManHinhChinh.open(activity,"QTR_TONG_QUAN");activity.finish()
                 } else {
                     val chosen=when(roleHint){"LEARNER","DEAF"->roleHint
                         else -> if(doc.getString("experienceRole")=="DEAF")"DEAF" else "LEARNER"}
                     AppProgress.saveRole(activity,chosen)
                     FirebaseFirestore.getInstance().collection("users").document(user.uid)
                         .set(mapOf("experienceRole" to chosen),SetOptions.merge())
-                    ManHinhFigma.open(activity,if(chosen=="DEAF")"KT_TRANG_CHU" else "HOC_TRANG_CHU")
+                    ManHinhChinh.open(activity,if(chosen=="DEAF")"KT_TRANG_CHU" else "HOC_TRANG_CHU")
                     activity.finish()
                 }
             }.addOnFailureListener{
