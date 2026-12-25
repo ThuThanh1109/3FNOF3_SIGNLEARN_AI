@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người học • Ảnh chủ đề thay cho video trong bài học
+     Mã xử lý trong nguoihoc/NguoiHocChiTietBaiHoc.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <android.widget.ImageView
+        android:id="@+id/topic_image"
+        tools:src="@drawable/topic_family"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:background="@drawable/bg_pale_16"
+        android:scaleType="centerCrop"
+        android:contentDescription="Minh họa ký hiệu" />
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:text="Ảnh chủ đề. Bài câu chưa có mẫu động tác xác thực hoặc bộ nhận diện cả câu."
+        android:textSize="12sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+</LinearLayout>

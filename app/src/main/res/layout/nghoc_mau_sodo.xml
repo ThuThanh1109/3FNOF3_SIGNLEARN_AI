@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người học • Khung sơ đồ động tác và nguồn tham khảo
+     Mã xử lý trong nguoihoc/NguoiHocChiTietBaiHoc.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="7dp"
+        android:text="Sơ đồ động tác · Hình vẽ hướng dẫn các mốc"
+        android:textSize="13sp"
+        android:textColor="@color/navy"
+        style="@style/SignText"
+        android:fontFamily="sans-serif-medium" />
+
+    <LinearLayout
+        android:id="@+id/poses"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Sơ đồ được vẽ theo mô tả, không thay thế video người hướng dẫn. Camera chỉ kiểm tra các mốc hình học."
+        android:textSize="12sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/region"
+        tools:text="Tham khảo: Miền Trung"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="12sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/source"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="↗\u0020\u0020Xem nguồn / video hướng dẫn"
+        style="@style/SignButtonLight" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/no_source"
+        tools:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Theo mô tả bài gốc; chưa xác minh biến thể vùng miền."
+        android:textSize="12sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+</LinearLayout>

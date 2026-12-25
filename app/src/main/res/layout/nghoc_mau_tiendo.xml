@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người học • Thanh tiến độ của từng chủ đề
+     Mã xử lý trong nguoihoc/NguoiHocTienDo.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/topic_label"
+        tools:text="Gia đình   2/5"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="5dp"
+        android:textSize="13sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+
+    <ProgressBar
+        android:id="@+id/progress"
+        tools:progress="40"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:progressTint="@color/teal"
+        android:progressBackgroundTint="@color/border" />
+</LinearLayout>

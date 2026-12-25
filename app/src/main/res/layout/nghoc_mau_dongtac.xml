@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người học • Một hình động tác và lời hướng dẫn
+     Mã xử lý trong nguoihoc/NguoiHocChiTietBaiHoc.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <android.widget.ImageView
+        android:id="@+id/pose_image"
+        tools:src="@drawable/pose_alpha_e_1"
+        android:layout_width="match_parent"
+        android:layout_height="190dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_pale_16"
+        android:scaleType="centerCrop"
+        android:contentDescription="Minh họa ký hiệu" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/hint"
+        tools:text="1. Đưa bàn tay vào khung hình."
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="10dp"
+        android:textSize="13sp"
+        android:textColor="@color/ink"
+        style="@style/SignText" />
+</LinearLayout>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người học • Video mẫu và nút phát hoặc tạm dừng
+     Mã xử lý trong nguoihoc/NguoiHocChiTietBaiHoc.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <VideoView
+        android:id="@+id/video"
+        android:layout_width="match_parent"
+        android:layout_height="225dp" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/play"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="▶\u0020\u0020Phát / tạm dừng video"
+        style="@style/SignButtonLight" />
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Video minh họa · Ký hiệu có thể khác theo vùng."
+        android:textSize="12sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+</LinearLayout>

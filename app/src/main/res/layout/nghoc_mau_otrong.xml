@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người học • Ô trống khi hàng chủ đề chỉ có một thẻ
+     Mã xử lý trong nguoihoc/NguoiHocKhamPha.kt -->
+<View xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="1px"
+    android:layout_weight="1" />

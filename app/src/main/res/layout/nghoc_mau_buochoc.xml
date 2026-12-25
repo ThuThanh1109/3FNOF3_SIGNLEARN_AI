@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người học • Một bước hướng dẫn trong bài học
+     Mã xử lý trong nguoihoc/NguoiHocChiTietBaiHoc.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="9dp"
+    android:background="@drawable/bg_white_17_border"
+    android:padding="15dp"
+    android:orientation="vertical"
+    android:elevation="1dp">
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/step_title"
+        tools:text="01  Nắm bàn tay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:textColor="@color/navy"
+        style="@style/SignText"
+        android:fontFamily="sans-serif-medium" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/step_desc"
+        tools:text="Gập bốn ngón tay vào lòng bàn tay."
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:textSize="13.5sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+</LinearLayout>
