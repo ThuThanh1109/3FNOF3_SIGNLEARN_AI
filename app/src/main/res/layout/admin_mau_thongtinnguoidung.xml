@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quản trị viên • Một dòng thông tin chi tiết người dùng
+     Mã xử lý trong admin/AdminChiTietNguoiDung.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/field_name"
+        tools:text="Email"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:textSize="11sp"
+        android:textColor="@color/muted"
+        style="@style/SignText"
+        android:fontFamily="sans-serif-medium" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/field_value"
+        tools:text="ban@example.com"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="14sp"
+        android:textColor="@color/ink"
+        style="@style/SignText" />
+</LinearLayout>

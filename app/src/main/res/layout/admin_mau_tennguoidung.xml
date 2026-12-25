@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quản trị viên • Tên hiển thị trên hồ sơ người dùng
+     Mã xử lý trong admin/AdminChiTietNguoiDung.kt -->
+<com.ute.signlearnai.SignTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:text="Người học"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textSize="20sp"
+    android:textColor="@color/navy"
+    style="@style/SignText"
+    android:fontFamily="sans-serif-medium" />
