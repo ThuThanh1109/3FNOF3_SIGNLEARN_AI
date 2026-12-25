@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người khiếm thính • Khung tải ký hiệu cộng đồng
+     Mã xử lý trong khiemthinh/KhiemThinhTuDien.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="9dp"
+    android:background="@drawable/bg_mint_17_border"
+    android:padding="15dp"
+    android:orientation="vertical">
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Đang tải ký hiệu cộng đồng..."
+        android:textSize="13sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+</LinearLayout>

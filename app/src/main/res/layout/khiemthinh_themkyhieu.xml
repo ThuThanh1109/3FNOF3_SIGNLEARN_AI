@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người khiếm thính • Thêm ký hiệu, quay video và gửi duyệt
+     Mã xử lý trong khiemthinh/KhiemThinhThemKyHieu.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="14dp"
+        android:orientation="vertical">
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Thêm ký hiệu mới"
+            android:textSize="23sp"
+            android:textColor="@color/ink"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Tạo nội dung từ điển của riêng bạn"
+            android:textSize="13sp"
+            android:textColor="@color/muted"
+            style="@style/SignText" />
+    </LinearLayout>
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:layout_marginBottom="7dp"
+        android:text="Tên ký hiệu"
+        android:textSize="13sp"
+        android:textColor="@color/ink"
+        style="@style/SignText"
+        android:fontFamily="sans-serif-medium" />
+
+    <com.ute.signlearnai.SignEditText
+        android:id="@+id/name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Tên từ / cụm từ"
+        style="@style/SignInput"
+        android:inputType="text"
+        android:singleLine="true"
+        android:saveEnabled="false" />
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:layout_marginBottom="7dp"
+        android:text="Phương ngữ"
+        android:textSize="13sp"
+        android:textColor="@color/ink"
+        style="@style/SignText"
+        android:fontFamily="sans-serif-medium" />
+
+    <com.ute.signlearnai.SignEditText
+        android:id="@+id/region"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Phương ngữ (ví dụ: Miền Trung)"
+        style="@style/SignInput"
+        android:inputType="text"
+        android:singleLine="true"
+        android:saveEnabled="false" />
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:layout_marginBottom="7dp"
+        android:text="Mô tả động tác"
+        android:textSize="13sp"
+        android:textColor="@color/ink"
+        style="@style/SignText"
+        android:fontFamily="sans-serif-medium" />
+
+    <com.ute.signlearnai.SignEditText
+        android:id="@+id/description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Mô tả động tác của ký hiệu"
+        style="@style/SignInput"
+        android:inputType="textMultiLine"
+        android:minLines="3"
+        android:gravity="top"
+        android:saveEnabled="false" />
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:layout_marginBottom="7dp"
+        android:text="Đường dẫn video nếu gửi duyệt"
+        android:textSize="13sp"
+        android:textColor="@color/ink"
+        style="@style/SignText"
+        android:fontFamily="sans-serif-medium" />
+
+    <com.ute.signlearnai.SignEditText
+        android:id="@+id/url"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="URL video cộng đồng (HTTPS, tùy chọn)"
+        style="@style/SignInput"
+        android:inputType="text"
+        android:singleLine="true"
+        android:saveEnabled="false" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_pale_17"
+        android:padding="17dp"
+        android:orientation="vertical">
+
+        <android.widget.ImageView
+            android:id="@+id/photo"
+            android:layout_width="match_parent"
+            android:layout_height="175dp"
+            android:background="@drawable/bg_pale_16"
+            android:src="@drawable/anh_nguoi_ky_hieu_nam"
+            android:scaleType="centerCrop"
+            android:contentDescription="Minh họa ký hiệu" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Quay rõ động tác, tối đa 12 giây. Video cá nhân chỉ lưu trên thiết bị."
+            android:textSize="12sp"
+            android:textColor="@color/muted"
+            style="@style/SignText" />
+    </LinearLayout>
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/recording"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Chưa có video"
+        android:textSize="13sp"
+        android:textColor="@color/teal"
+        style="@style/SignText"
+        android:fontFamily="sans-serif-medium" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/record"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="9dp"
+        android:text="●\u0020\u0020Quay video ký hiệu"
+        style="@style/SignButtonLight" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/save"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="9dp"
+        android:text="Lưu vào từ điển cá nhân"
+        style="@style/SignButton" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/submit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="9dp"
+        android:text="Gửi đề xuất để Admin duyệt"
+        style="@style/SignButtonLight" />
+</LinearLayout>
