@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người khiếm thính • SOS khẩn cấp, gọi hỗ trợ và chia sẻ vị trí
+     Mã xử lý trong khiemthinh/KhiemThinhSOS.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="14dp"
+        android:orientation="vertical">
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SOS Khẩn cấp"
+            android:textSize="23sp"
+            android:textColor="@color/ink"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Chỉ gửi yêu cầu trợ giúp khi bạn chủ động chọn"
+            android:textSize="13sp"
+            android:textColor="@color/muted"
+            style="@style/SignText" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_red_20"
+        android:padding="21dp"
+        android:orientation="vertical">
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_rose_28"
+            android:paddingLeft="11dp"
+            android:paddingTop="7dp"
+            android:paddingRight="11dp"
+            android:paddingBottom="7dp"
+            android:gravity="center"
+            android:text="●\u0020\u0020CẢNH BÁO KHẨN CẤP"
+            android:textSize="11sp"
+            android:textColor="@color/red"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center"
+            android:text="SOS"
+            android:textSize="62sp"
+            android:textColor="@color/white"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:gravity="center"
+            android:text="TÔI CẦN GIÚP ĐỠ"
+            android:textSize="25sp"
+            android:textColor="@color/white"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="Tôi là người khiếm thính. Vui lòng hỗ trợ tôi."
+            android:textSize="15sp"
+            android:textColor="@color/white"
+            style="@style/SignText" />
+    </LinearLayout>
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/speak"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="9dp"
+        android:text="◖\u0020\u0020Phát lời kêu cứu"
+        style="@style/SignButton" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="19dp"
+        android:layout_marginBottom="12dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Gọi đường dây khẩn cấp"
+                android:textSize="18sp"
+                android:textColor="@color/ink"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/numbers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="19dp"
+        android:layout_marginBottom="12dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Chia sẻ vị trí"
+                android:textSize="18sp"
+                android:textColor="@color/ink"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/location"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Không thu thập vị trí nếu bạn chưa cấp quyền."
+        android:textSize="13sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/locate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="9dp"
+        android:text="⌖\u0020\u0020Lấy vị trí gần nhất"
+        style="@style/SignButtonLight" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/share"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="9dp"
+        android:text="Chia sẻ tin nhắn SOS"
+        style="@style/SignButton" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/close"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="9dp"
+        android:text="Kết thúc SOS"
+        style="@style/SignButtonLight" />
+</LinearLayout>

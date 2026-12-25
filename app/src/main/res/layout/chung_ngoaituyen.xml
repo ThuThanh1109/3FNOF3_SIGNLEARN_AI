@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dùng chung • Thông báo khi mất kết nối mạng
+     Mã xử lý trong chung/ChungNgoaiTuyen.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="14dp"
+        android:orientation="vertical">
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bạn đang ngoại tuyến"
+            android:textSize="23sp"
+            android:textColor="@color/ink"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Kiểm tra Wi-Fi hoặc dữ liệu di động"
+            android:textSize="13sp"
+            android:textColor="@color/muted"
+            style="@style/SignText" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_white_17_border"
+        android:padding="15dp"
+        android:orientation="vertical"
+        android:elevation="1dp">
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="⌁"
+            android:textSize="57sp"
+            android:textColor="@color/navy"
+            style="@style/SignText" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:text="Camera phát hiện khớp tay vẫn hoạt động trên máy"
+            android:textSize="17sp"
+            android:textColor="@color/ink"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:text="Từ điển cộng đồng, đăng nhập và nội dung Firebase cần kết nối Internet."
+            android:textSize="13sp"
+            android:textColor="@color/muted"
+            style="@style/SignText" />
+    </LinearLayout>
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/positive"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="9dp"
+        android:text="Thử kết nối lại"
+        style="@style/SignButton" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/negative"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="9dp"
+        android:text="Xem ký hiệu đã lưu"
+        style="@style/SignButtonLight" />
+</LinearLayout>

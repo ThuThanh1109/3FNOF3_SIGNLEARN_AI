@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người khiếm thính • Video của ký hiệu trong từ điển cá nhân
+     Mã xử lý trong khiemthinh/KhiemThinhXemKyHieu.kt -->
+<VideoView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="260dp"
+    android:layout_marginTop="15dp" />

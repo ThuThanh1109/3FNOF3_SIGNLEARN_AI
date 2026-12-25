@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Người khiếm thính • Thông báo tra cứu không có video phù hợp
+     Mã xử lý trong khiemthinh/KhiemThinhChuSangKyHieu.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:background="@drawable/bg_mint_17_border"
+    android:padding="15dp"
+    android:orientation="vertical">
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Chưa có video ký hiệu phù hợp"
+        android:textSize="16sp"
+        android:textColor="@color/navy"
+        style="@style/SignText"
+        android:fontFamily="sans-serif-medium" />
+
+    <com.ute.signlearnai.SignTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Ứng dụng không tự tạo video cho những ký hiệu chưa có dữ liệu."
+        android:textSize="13sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+</LinearLayout>
