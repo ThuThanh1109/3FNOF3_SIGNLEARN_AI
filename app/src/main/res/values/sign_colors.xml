@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy">#2B459A</color>
+    <color name="midnight">#172252</color>
+    <color name="teal">#00756C</color>
+    <color name="ink">#172845</color>
+    <color name="muted">#51637B</color>
+    <color name="bg">#F4F7FC</color>
+    <color name="pale">#EBF1FE</color>
+    <color name="mint">#E2F6F1</color>
+    <color name="border">#E3E9F0</color>
+    <color name="red">#BC243A</color>
+    <color name="rose">#FFECF1</color>
+    <color name="amber">#FCEFDA</color>
+    <color name="badge">#385697</color>
+    <color name="intro_navy">#213C85</color>
+    <color name="intro_teal">#139B8E</color>
+    <color name="intro_ink">#162844</color>
+    <color name="intro_muted">#697791</color>
+    <color name="intro_bg">#F7F9FC</color>
+    <color name="role_blue">#EDF1FD</color>
+    <color name="role_mint">#E7F7F4</color>
+    <color name="role_border">#E0E7F0</color>
+</resources>

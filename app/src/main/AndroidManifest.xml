@@ -39,7 +39,7 @@
         <activity android:name=".ManHinhGioiThieuGiaoTiep" android:exported="false" />
         <activity android:name=".ManHinhChonVaiTro" android:exported="false" />
         <activity android:name=".ManHinhXacThuc" android:exported="false" android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".ManHinhFigma" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ManHinhChinh" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ManHinhCamera" android:exported="false" />
         <activity android:name=".ManHinhPhuDe" android:exported="false" />
         <activity android:name=".ManHinhDocChu" android:exported="false" android:windowSoftInputMode="adjustResize" />
