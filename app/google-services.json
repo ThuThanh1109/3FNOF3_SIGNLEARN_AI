@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "641080273326",
+    "project_id": "signlearnai",
+    "storage_bucket": "signlearnai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:641080273326:android:751bd356afc4fde7a1c03f",
+        "android_client_info": {
+          "package_name": "com.ute.signlearnai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyApqFgGhKI_bfuLlAyLM1TbLVKBbtCfQWU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
