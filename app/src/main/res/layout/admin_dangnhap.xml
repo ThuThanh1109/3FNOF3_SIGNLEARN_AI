@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quản trị viên • Đăng nhập quản trị viên
+     Mã xử lý trong ManHinhXacThuc.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="22dp"
+        android:paddingTop="12dp"
+        android:paddingRight="22dp"
+        android:paddingBottom="13dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <com.ute.signlearnai.SignTextView
+            android:id="@+id/back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="‹"
+            android:textSize="30sp"
+            android:textColor="@color/navy"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="\u0020\u0020\u0020\u0020SignLearn"
+            android:textSize="19sp"
+            android:textColor="@color/navy"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="\u0020AI"
+            android:textSize="19sp"
+            android:textColor="@color/teal"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="22dp"
+            android:orientation="vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:id="@+id/role_badge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_mint_28"
+                android:paddingLeft="11dp"
+                android:paddingTop="7dp"
+                android:paddingRight="11dp"
+                android:paddingBottom="7dp"
+                android:gravity="center"
+                android:text="QUẢN TRỊ VIÊN"
+                android:textSize="11sp"
+                android:textColor="@color/teal"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="25dp"
+                android:orientation="vertical">
+
+                <com.ute.signlearnai.SignTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Đăng nhập quản trị"
+                    android:textSize="23sp"
+                    android:textColor="@color/ink"
+                    style="@style/SignText"
+                    android:fontFamily="sans-serif-medium" />
+
+                <com.ute.signlearnai.SignTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Xác minh quyền quản trị với Firebase."
+                    android:textSize="13sp"
+                    android:textColor="@color/muted"
+                    style="@style/SignText" />
+            </LinearLayout>
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Địa chỉ email"
+                android:textSize="13sp"
+                android:textColor="@color/ink"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium" />
+
+            <com.ute.signlearnai.SignEditText
+                android:id="@+id/email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:hint="Nhập địa chỉ email"
+                style="@style/SignInput"
+                android:inputType="textEmailAddress"
+                android:singleLine="true"
+                android:saveEnabled="false" />
+
+            <com.ute.signlearnai.SignTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Mật khẩu"
+                android:textSize="13sp"
+                android:textColor="@color/ink"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium" />
+
+            <com.ute.signlearnai.SignEditText
+                android:id="@+id/password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="13dp"
+                android:hint="Mật khẩu (ít nhất 8 ký tự)"
+                style="@style/SignInput"
+                android:inputType="textPassword"
+                android:singleLine="true"
+                android:saveEnabled="false" />
+
+            <com.ute.signlearnai.SignTextView
+                android:id="@+id/forgot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="17dp"
+                android:text="Quên mật khẩu?"
+                android:textSize="13sp"
+                android:textColor="@color/navy"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="end" />
+
+            <com.ute.signlearnai.SignTextView
+                android:id="@+id/btn_login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="15dp"
+                android:text="Đăng nhập"
+                style="@style/SignButton" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
