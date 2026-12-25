@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dùng chung • Nút biểu tượng và nhãn ở thanh điều hướng dưới
+     Mã xử lý trong GiaoDien.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:background="@drawable/bg_white_12_press"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:focusable="true"
+    android:minHeight="60dp">
+
+    <android.widget.ImageView
+        android:id="@+id/nav_icon"
+        tools:src="@drawable/nav_home"
+        android:layout_width="52dp"
+        android:layout_height="34dp"
+        android:paddingLeft="13dp"
+        android:paddingTop="5dp"
+        android:paddingRight="13dp"
+        android:paddingBottom="5dp"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="no" />
+
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/nav_label"
+        tools:text="Trang chủ"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:gravity="center"
+        android:textSize="10sp"
+        android:textColor="@color/muted"
+        style="@style/SignText" />
+</LinearLayout>

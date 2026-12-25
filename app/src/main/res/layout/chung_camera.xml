@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dùng chung • Camera trực tiếp, nhận diện bàn tay và chấm điểm
+     Mã xử lý trong ManHinhCamera.kt -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="16dp"
+        android:paddingTop="12dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="12dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <com.ute.signlearnai.SignTextView
+            android:id="@+id/back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="‹"
+            android:textSize="30sp"
+            android:textColor="@color/navy"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:id="@+id/camera_title"
+            tools:text="  Ký hiệu → Văn bản"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="19sp"
+            android:textColor="@color/ink"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.ute.signlearnai.SignTextView
+            android:id="@+id/camera_type"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_mint_28"
+            android:paddingLeft="11dp"
+            android:paddingTop="7dp"
+            android:paddingRight="11dp"
+            android:paddingBottom="7dp"
+            android:gravity="center"
+            android:text="● AI"
+            android:textSize="11sp"
+            android:textColor="@color/teal"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="15dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_mint_17"
+            android:padding="12dp"
+            android:orientation="vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:id="@+id/instructions"
+                tools:text="Giơ tay để thử tự nhận A–D. Điểm phù hợp không phải xác suất AI."
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="@color/ink"
+                style="@style/SignText" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/camera_box"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_midnight_20">
+
+            <androidx.camera.view.PreviewView
+                android:id="@+id/camera_preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <com.ute.signlearnai.HandOverlayView
+                android:id="@+id/hand_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <com.ute.signlearnai.SignTextView
+                android:id="@+id/camera_tag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13dp"
+                android:background="@drawable/bg_mint_28"
+                android:paddingLeft="11dp"
+                android:paddingTop="7dp"
+                android:paddingRight="11dp"
+                android:paddingBottom="7dp"
+                android:gravity="center"
+                android:text="● CAMERA TRƯỚC"
+                android:textSize="11sp"
+                android:textColor="@color/teal"
+                style="@style/SignText"
+                android:fontFamily="sans-serif-medium"
+                android:layout_gravity="top|start"
+                android:layout_marginLeft="13dp" />
+
+            <android.widget.ImageView
+                android:id="@+id/stage_preview"
+                android:layout_width="110dp"
+                android:layout_height="66dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/white"
+                android:scaleType="fitCenter"
+                android:layout_gravity="top|end"
+                android:layout_marginRight="8dp"
+                android:contentDescription="Sơ đồ động tác hiện tại"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_white_17_border"
+            android:padding="14dp"
+            android:orientation="vertical"
+            android:elevation="1dp">
+
+            <com.ute.signlearnai.SignTextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Đang khởi động camera..."
+                android:textSize="13sp"
+                android:textColor="@color/ink"
+                style="@style/SignText" />
+        </LinearLayout>
+
+        <com.ute.signlearnai.SignTextView
+            android:id="@+id/result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:text="Ký tự nhận được: (trống)"
+            android:textSize="17sp"
+            android:textColor="@color/navy"
+            style="@style/SignText"
+            android:fontFamily="sans-serif-medium" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:id="@+id/open_camera"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Tắt camera"
+                style="@style/SignButtonLight" />
+
+            <com.ute.signlearnai.SignTextView
+                android:id="@+id/detect"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Bắt đầu nhận diện"
+                style="@style/SignButton" />
+        </LinearLayout>
+
+        <com.ute.signlearnai.SignTextView
+            android:id="@+id/switch_camera"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="↻\u0020\u0020Đổi camera"
+            style="@style/SignButtonLight" />
+
+        <LinearLayout
+            android:id="@+id/edit_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <com.ute.signlearnai.SignTextView
+                android:id="@+id/insert_space"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:text="Dấu cách"
+                style="@style/SignButtonLight" />
+
+            <com.ute.signlearnai.SignTextView
+                android:id="@+id/delete_last"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:text="Xóa chữ"
+                style="@style/SignButtonLight" />
+
+            <com.ute.signlearnai.SignTextView
+                android:id="@+id/clear"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Xóa hết"
+                style="@style/SignButtonLight" />
+        </LinearLayout>
+
+        <com.ute.signlearnai.SignTextView
+            android:id="@+id/finish_camera"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Lưu nội dung &amp; quay lại"
+            style="@style/SignButtonLight" />
+    </LinearLayout>
+</LinearLayout>
