@@ -22,8 +22,22 @@ internal object KhiemThinhThemKyHieu {
         if (a.recordedVideo.isNotBlank()) recording.text = "✓ Đã quay video"
         a.videoStatus = recording
         v.onTap(R.id.record) { a.recordVideo() }
+        fun kiemTra() : Boolean {
+            if (name.text.toString().isBlank()) {
+                name.error = "Không được để trống từ vựng"
+                name.requestFocus()
+                return false
+            }
+            if (description.text.toString().isBlank()) {
+                description.error = "Không được để trống nghĩa"
+                description.requestFocus()
+                return false
+            }
+            return true
+        }
         v.onTap(R.id.save) {
             val title = name.text.toString().trim()
+            if (!kiemTra()) return@onTap
             if (title.isBlank()) {
                 name.error = "Nhập tên ký hiệu"
                 return@onTap
@@ -40,6 +54,7 @@ internal object KhiemThinhThemKyHieu {
             a.go("KT_TU_DIEN")
         }
         v.onTap(R.id.submit) {
+            if (!kiemTra()) return@onTap
             if (a.auth.currentUser == null) {
                 Toast.makeText(a, "Bạn cần đăng nhập Firebase để gửi đề xuất", Toast.LENGTH_LONG)
                     .show()
