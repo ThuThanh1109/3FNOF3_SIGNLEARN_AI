@@ -1,5 +1,6 @@
 package com.ute.signlearnai
 
+import android.R
 import android.content.Context
 import com.google.firebase.auth.FirebaseAuth
 import org.json.JSONArray
@@ -47,7 +48,16 @@ object AppProgress {
             .putLong("last_study",day).apply()
     }
     fun completed(c:Context):Set<String> = prefs(c).getStringSet("completed_lessons",emptySet())!!.toSet()
-    fun viewed(c:Context,id:String):Boolean = id in completed(c) || V8Catalog.passed(id,scores(c)[id]?:0)
+    fun viewed(c:Context,id:String):Boolean {
+        return id in completed(c) ||
+                (!boolean(c, "chua_hoc_$id") &&V8Catalog.passed(id, scores(c)[id] ?:0))
+    }
+    fun uncomplete(c:Context,id:String){
+        prefs(c).edit()
+            .putStringSet("completed_lessons", completed(c) - id)
+            .putBoolean("chua_hoc_$id", true)
+            .apply()
+    }
     fun complete(c:Context,id:String){
         prefs(c).edit().putStringSet("completed_lessons",completed(c)+id).apply();markStudy(c)
     }

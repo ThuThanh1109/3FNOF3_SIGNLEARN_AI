@@ -161,4 +161,12 @@
         android:layout_marginBottom="9dp"
         android:text="Đánh dấu đã học"
         style="@style/SignButtonLight" />
+    <com.ute.signlearnai.SignTextView
+        android:id="@+id/uyen_chuahoc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="Danh dau chua hoc"
+        android:visibility="gone"
+        style="@style/SignButtonLight" />
 </LinearLayout>
