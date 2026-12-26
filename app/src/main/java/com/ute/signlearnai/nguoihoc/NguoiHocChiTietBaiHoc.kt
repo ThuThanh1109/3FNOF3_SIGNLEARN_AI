@@ -112,5 +112,14 @@ internal object NguoiHocChiTietBaiHoc {
         v.onTap(R.id.practice) { a.go("HOC_SAN_SANG") }
         if (AppProgress.viewed(a, l.id)) v.label(R.id.complete, "✓  Đã học · Xem tiếp")
         v.onTap(R.id.complete) { a.finishLesson() }
+        v.show(R.id.uyen_chuahoc, AppProgress.viewed(a, l.id))
+
+        v.onTap(R.id.uyen_chuahoc) {
+            AppProgress.uncomplete(a, l.id)
+            v.label(R.id.complete, "Đánh dấu đã học")
+            v.show(R.id.uyen_chuahoc, false)
+            Toast.makeText(a, "Đã chuyển sang chưa học", Toast.LENGTH_SHORT).show()
+        }
+
     }
 }
