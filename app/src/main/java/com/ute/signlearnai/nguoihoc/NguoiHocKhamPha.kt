@@ -31,6 +31,26 @@ internal object NguoiHocKhamPha {
 
         fun rebuild(q: String) {
             list.removeAllViews()
+            val nghia = mapOf(
+                "Bác sĩ" to "Người khám chữa bệnh",
+                "Vui" to "Hạnh phúc",
+                "Bộ đội" to "Quân nhân"
+            )
+
+            if (q.isNotBlank()) {
+                for (bai in SignDataRepository.getAllLessons()) {
+                    if (bai.cardLabel.equals(q, true) ||
+                        nghia[bai.title]?.contains(q, true) == true) {
+
+                        list.feature(bai.title, bai.topicTitle, "✋") {
+                            a.topicId = bai.topicId
+                            a.lessonId = bai.id
+                            a.go("HOC_CHI_TIET")
+                        }
+                    }
+                }
+                if (list.childCount > 0) return
+            }
             for (group in
                 DanhSachChuDe.tatCa
                     .filter { (name, id) ->
